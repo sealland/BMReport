@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}BM Executive Dashboard{% endblock %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+  {% block head_extra %}{% endblock %}
+</head>
+<body>
+  <div class="shell">
+    <header class="hero">
+      <div>
+        <p class="eyebrow">BM REPORT</p>
+        <h1>Executive Maintenance Dashboard</h1>
+        <p class="subtitle">ภาพรวมใบแจ้งซ่อมสำหรับผู้บริหาร พร้อมเจาะลึกรายละเอียดรายใบงานได้ทันที</p>
+      </div>
+      <div class="hero-actions">
+        <form method="post" action="{{ url_for('refresh') }}">
+          <button type="submit" class="btn btn-secondary">Refresh Data</button>
+        </form>
+        <div class="stamp">
+          <span>Last loaded</span>
+          <strong>{{ loaded_at.strftime('%Y-%m-%d %H:%M:%S') if loaded_at else '-' }}</strong>
+        </div>
+      </div>
+    </header>
+    {% block content %}{% endblock %}
+  </div>
+  {% block scripts %}{% endblock %}
+</body>
+</html>
